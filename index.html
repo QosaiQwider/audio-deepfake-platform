@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Stage Audio Deepfake Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>DeepAudio AI</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#pipeline">Pipeline</a></li>
+            <li><a href="#upload">Upload</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-text">
+            <h1>Multi‑Stage <span>Audio Deepfake</span> Detection Platform</h1>
+            <p>Generate synthetic speech using TTS, Voice Conversion, and Emotional Voice Conversion, then evaluate how
+                robust deepfake detectors are against multi‑stage attacks.</p>
+            <div class="hero-buttons">
+                <a href="#upload" class="btn btn-primary" style="text-decoration: none;">Upload Audio</a>
+                <a href="#results" class="btn btn-secondary" style="text-decoration: none;">Run Detection</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Audio">
+        </div>
+    </header>
+
+    <section id="pipeline">
+        <div class="section-title">
+            <h2>Pipeline Stages</h2>
+            <p>Explore the multi‑stage generation and detection workflow.</p>
+        </div>
+        <div class="pipeline">
+            <div class="card" id="ttsCard"><i class="fa-solid fa-microphone-lines"></i>
+                <h3>TTS Generation</h3>
+                <p>Convert text into synthetic speech using advanced text‑to‑speech models.</p>
+            </div>
+            <div class="card"><i class="fa-solid fa-wave-square"></i>
+                <h3>Voice Conversion</h3>
+                <p>Transform the speaker identity while preserving the spoken content.</p>
+            </div>
+            <div class="card"><i class="fa-solid fa-face-smile"></i>
+                <h3>Emotion Voice Conversion</h3>
+                <p>Add emotional expressions such as happy, sad, or angry speech.</p>
+            </div>
+            <div class="card"><i class="fa-solid fa-shield-halved"></i>
+                <h3>Deepfake Detection</h3>
+                <p>Evaluate audio authenticity using pretrained anti‑spoofing systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload">
+        <div class="section-title">
+            <h2>Upload Audio</h2>
+            <p>Upload any audio sample and test the detection pipeline.</p>
+        </div>
+        <div class="upload-box">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h3>Upload WAV File</h3>
+            <p>Supported formats: WAV / MP3</p>
+            <input type="file" id="audioFile" accept=".wav,.mp3">
+            <br><br>
+            <button class="btn btn-primary" id="analyzeBtn">Start Analysis</button>
+        </div>
+    </section>
+
+    <section id="results">
+        <div class="section-title">
+            <h2>Detection Results</h2>
+            <p>Real‑time prediction and analysis output.</p>
+        </div>
+        <div class="results">
+            <div class="result-card">
+                <h3>Prediction</h3>
+                <div class="metric">
+                    <span>Fake Probability: <strong id="fakeText">0%</strong></span>
+                    <div class="bar">
+                        <div class="fill" id="fakeBar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span>Real Probability: <strong id="realText">0%</strong></span>
+                    <div class="bar">
+                        <div class="fill" id="realBar" style="width:0%" style="background: #2ecc71;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <h3>Metrics</h3>
+                <p id="accuracyText">Accuracy: --</p><br>
+                <p id="f1Text">F1‑Score: --</p><br>
+                <p id="recallText">Recall: --</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Models Used</h3>
+                <p>• Wav2Vec2 Detector</p><br>
+                <p>• AASIST3</p><br>
+                <p>• Voice Conversion</p><br>
+                <p>• Emotional VC</p>
+            </div>
+        </div>
+    </section>
+    <div id="ttsModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal">&times;</span>
+
+            <h2>TTS Generation</h2>
+
+            <textarea id="ttsInput" placeholder="Write your text..."></textarea>
+
+            <button id="generateTTSBtn" class="btn btn-primary">
+                Generate Speech
+            </button>
+
+            <div id="ttsLoading" style="display:none">
+                Generating...
+            </div>
+
+            <div id="ttsResult" style="display:none">
+
+                <audio id="ttsPlayer" controls></audio>
+
+                <br><br>
+
+                <button id="downloadTTS" class="btn btn-secondary">
+                    Download
+                </button>
+
+                <button id="sendToVC" class="btn btn-primary">
+                    Send To Voice Conversion
+                </button>
+                <button id="clearTTS" class="btn btn-secondary">
+                    Clear
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="vcModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-vc-modal">&times;</span>
+
+
+            <h2>
+                <i class="fa-solid fa-wave-square"></i>
+                Voice Conversion
+            </h2>
+
+
+            <p class="modal-desc">
+                Upload an audio file or use generated TTS audio,
+                then convert it to the selected speaker voice.
+            </p>
+            <p id="vcStatus"></p>
+            <!-- رفع الصوت للـ VC -->
+            <div class="vc-source-box">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <h3>Upload Source Voice</h3>
+
+                <p>
+                    Select WAV audio to convert speaker identity
+                </p>
+
+
+                <input type="file" id="vcAudioInput" accept=".wav,.mp3">
+
+
+            </div>
+
+            <div class="vc-options">
+
+                <label>
+                    Target Speaker
+                </label>
+
+
+                <select id="vcSpeakerSelect">
+
+                    <option value="Scarlett">
+                        Scarlett Johansson
+                    </option>
+
+                    <option value="Morgan">
+                        Morgan Freeman
+                    </option>
+
+                    <option value="David">
+                        David Attenborough
+                    </option>
+
+                </select>
+                <input type="hidden" id="vcEmotionInput" value="neutral" />
+
+
+            </div>
+
+            <button id="modalConvertBtn" class="btn btn-primary">
+
+                <span id="vcBtnText">
+                    Convert Voice
+                </span>
+
+            </button>
+
+
+
+            <div id="vcSpinner" style="display:none">
+
+                Converting...
+
+            </div>
+
+            <div id="vcResult" style="display:none">
+
+
+                <h3>
+                    Converted Voice
+                </h3>
+
+
+                <audio id="vcPlayer" controls>
+                </audio>
+
+
+                <br><br>
+
+
+                <button id="downloadVC" class="btn btn-secondary">
+
+                    Download
+
+                </button>
+
+
+                <button id="sendToEVC" class="btn btn-primary">
+
+                    Send To Emotion VC
+
+                </button>
+
+
+                <button id="clearVC" class="btn btn-secondary">
+
+                    Clear
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+    <div id="evcModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-evc-modal">&times;</span>
+
+            <h2>
+                <i class="fa-solid fa-face-angry"></i>
+                Emotion Voice Conversion
+            </h2>
+
+
+            <p class="modal-desc">
+                Apply emotional style to the converted voice.
+            </p>
+
+            <div class="vc-options">
+
+                <label>Emotion</label>
+
+                <select id="evcEmotionSelect">
+
+                    <option value="angry">
+                        Angry
+                    </option>
+
+                    <option value="sad" disabled>
+                        Sad (Coming Soon)
+                    </option>
+
+                    <option value="happy" disabled>
+                        Happy (Coming Soon)
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button id="runEVCBtn" class="btn btn-primary">
+
+                Apply Emotion
+
+            </button>
+
+            <div id="evcSpinner" style="display:none">
+
+                Processing...
+
+            </div>
+
+            <div id="evcResult" style="display:none">
+
+                <audio id="evcPlayer" controls></audio>
+
+                <br><br>
+
+                <button id="downloadEVC" class="btn btn-secondary">
+
+                    Download
+
+                </button>
+
+                <button id="clearEVC" class="btn btn-secondary">
+
+                    Clear
+
+                </button>
+
+                <button id="goToDetection" class="btn btn-primary">
+
+                    Go To Detection
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="warningModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>
+                Voice Conversion Required
+            </h2>
+
+            <p>
+                Please complete Voice Conversion first.
+            </p>
+
+            <div class="warning-buttons">
+
+                <button id="goToVCBtn" class="btn btn-primary">
+
+                    Go To VC
+
+                </button>
+
+                <button id="closeWarningBtn" class="btn btn-secondary">
+
+                    Exit
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+    <footer>
+        <p>Multi‑Stage Audio Deepfake Detection Platform © 2026</p>
+        <div class="icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

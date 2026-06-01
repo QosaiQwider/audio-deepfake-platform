@@ -1,0 +1,708 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+    overflow-x: hidden;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+nav h2 {
+    color: #4da3ff;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+nav ul li a:hover {
+    color: #4da3ff;
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 120px 8%;
+    gap: 50px;
+    background: linear-gradient(to right, #09111f, #101d38);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-text h1 span {
+    color: #4da3ff;
+}
+
+.hero-text p {
+    color: #cfcfcf;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #4da3ff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2f85df;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #4da3ff;
+    color: #4da3ff;
+}
+
+.btn-secondary:hover {
+    background: #4da3ff;
+    color: white;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #cfcfcf;
+}
+
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #121d33;
+    border-radius: 20px;
+    padding: 35px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #4da3ff;
+}
+
+.card i {
+    font-size: 40px;
+    color: #4da3ff;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.card p {
+    color: #cfcfcf;
+    line-height: 1.7;
+}
+
+.upload-box {
+    background: #121d33;
+    padding: 50px;
+    border-radius: 25px;
+    text-align: center;
+    border: 2px dashed #4da3ff;
+}
+
+.upload-box i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: #4da3ff;
+}
+
+.upload-box h3 {
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.upload-box p {
+    color: #cfcfcf;
+    margin-bottom: 25px;
+}
+
+.upload-box input {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.result-card {
+    background: #121d33;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.result-card h3 {
+    margin-bottom: 20px;
+    color: #4da3ff;
+}
+
+.metric {
+    margin-bottom: 18px;
+}
+
+.metric span {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #1d2b49;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #4da3ff;
+}
+
+footer {
+    background: #050b16;
+    text-align: center;
+    padding: 40px;
+    margin-top: 40px;
+}
+
+footer p {
+    color: #cfcfcf;
+    margin-bottom: 20px;
+}
+
+.icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.icons a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #121d33;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icons a:hover {
+    background: #4da3ff;
+    transform: translateY(-5px);
+}
+
+@media(max-width:900px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, .85);
+
+    justify-content: center;
+
+    /* بدل center عشان يسمح بالنزول */
+    align-items: flex-start;
+
+    padding: 80px 20px;
+
+    overflow-y: auto;
+
+    z-index: 9999;
+}
+
+
+.modal-content {
+
+    width: 700px;
+    max-width: 90%;
+
+    background: #121d33;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    border: 1px solid #4da3ff;
+
+    margin-bottom: 80px;
+    margin-top: 20px;
+}
+
+.close-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 30px;
+}
+
+#ttsInput {
+    width: 100%;
+    height: 180px;
+    background: #0b1020;
+    border: 1px solid #4da3ff;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+#ttsPlayer {
+    width: 100%;
+}
+
+/* ================================= */
+/* 🔄 Voice Conversion Modal Styling */
+/* ================================= */
+
+.close-vc-modal {
+    float: right;
+    cursor: pointer;
+    font-size: 30px;
+    color: white;
+    transition: 0.3s;
+}
+
+.close-vc-modal:hover {
+    color: #4da3ff;
+}
+
+
+.modal-content h2 {
+    color: #4da3ff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+
+.modal-desc {
+    color: #cfcfcf;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* صندوق الصوت الداخل */
+.vc-source-box {
+    background: #0b1020;
+    border: 1px dashed #4da3ff;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+.vc-source-box h3 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+
+.vc-source-box p {
+    color: #cfcfcf;
+    margin-bottom: 15px;
+}
+
+
+#vcInputPlayer {
+    width: 100%;
+}
+
+
+/* خيارات التحويل */
+.vc-options {
+    margin-bottom: 25px;
+}
+
+
+.vc-options label {
+    display: block;
+    margin-bottom: 10px;
+    color: #4da3ff;
+    font-size: 18px;
+}
+
+
+#vcSpeakerSelect {
+    width: 100%;
+    padding: 15px;
+    background: #0b1020;
+    color: white;
+    border: 1px solid #4da3ff;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+
+#modalConvertBtn {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+
+/* Loading */
+#vcSpinner {
+    text-align: center;
+    color: #4da3ff;
+    margin: 15px;
+    font-size: 18px;
+}
+
+
+/* نتيجة VC */
+#vcResult {
+
+    margin-top: 25px;
+    padding: 25px;
+
+    background: #0b1020;
+
+    border-radius: 15px;
+
+    border: 1px solid #4da3ff;
+
+    text-align: center;
+}
+
+
+#vcResult h3 {
+
+    margin-bottom: 20px;
+
+    color: #4da3ff;
+}
+
+
+#vcPlayer {
+
+    width: 100%;
+
+}
+
+
+#vcResult button {
+
+    margin: 8px;
+
+}
+
+
+/* تحسين أزرار TTS القديمة */
+#ttsResult {
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #0b1020;
+
+    border-radius: 15px;
+
+    border: 1px solid #4da3ff;
+
+    text-align: center;
+
+}
+
+
+#ttsResult button {
+
+    margin: 8px;
+
+}
+
+/* =========================
+   EVC Modal
+========================= */
+
+#evcModal .modal-content {
+
+    width: 650px;
+    max-width: 90%;
+
+    background: #0b1735;
+
+    border: 1px solid #4d9fff;
+
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+#evcModal h2 {
+
+    text-align: center;
+
+    color: #4d9fff;
+
+    margin-bottom: 10px;
+}
+
+#evcModal .modal-desc {
+
+    text-align: center;
+
+    color: #d6d6d6;
+
+    margin-bottom: 25px;
+}
+
+#evcModal label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #4d9fff;
+
+    font-weight: bold;
+}
+
+#evcEmotionSelect {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #4d9fff;
+
+    background: #081329;
+
+    color: white;
+
+    font-size: 15px;
+}
+
+#runEVCBtn {
+
+    width: 100%;
+
+    margin-top: 20px;
+}
+
+#evcSpinner {
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: #4d9fff;
+
+    font-weight: bold;
+}
+
+#evcResult {
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255, 255, 255, .15);
+
+    padding-top: 20px;
+}
+
+#evcPlayer {
+
+    width: 100%;
+}
+
+#evcResult button {
+
+    margin: 8px;
+}
+
+.close-evc-modal {
+
+    position: fixed !important;
+
+    top: 50px !important;
+
+    right: 50px !important;
+
+    width: 60px !important;
+
+    height: 60px !important;
+
+    background: red !important;
+
+    color: white !important;
+
+    font-size: 30px !important;
+
+    z-index: 999999 !important;
+}
+
+.close-evc-modal:hover {
+    color: #4da3ff;
+}
+
+#warningModal .modal-content {
+
+    width: 420px;
+
+    max-width: 90%;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+#warningModal h2 {
+
+    color: #4da3ff;
+
+    margin-bottom: 15px;
+
+}
+
+#warningModal p {
+
+    color: #d7d7d7;
+
+    margin-bottom: 25px;
+
+}
+
+.warning-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+}
+
+.warning-buttons button {
+
+    min-width: 140px;
+
+}
