@@ -2,7 +2,7 @@
 // 🌐 روابط السيرفرات (Ngrok URLs)
 // ==========================================
 const TTS_URL = "https://05dd-34-181-250-189.ngrok-free.app"; // نوت بوك الـ TTS
-const VC_URL = "https://3f8a-34-143-249-101.ngrok-free.app";  // نوت بوك الـ Voice Conversion الحالية
+const VC_URL = "https://fb39-34-181-157-77.ngrok-free.app";  // نوت بوك الـ Voice Conversion الحالية
 
 // ==========================================
 // 🎯 جلب عناصر الواجهة (الكرت والملفات)
